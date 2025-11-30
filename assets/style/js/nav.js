@@ -63,12 +63,19 @@ async function loadHeader() {
         }
     }
 
-
+    /* ================================================================================
+    MODIFICAÇÃO 1: Adicionar o botão do Menu Hamburger (<div class="menu-toggle">)
+    ================================================================================
+    */
     const headerHTML = `
     <header>
       <div id="menu">
         <nav>
-          <ul>
+          <div class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </div>
+          
+          <ul id="menuItems">
             <li><a href="menu.html" class="nav-link">Menu</a></li>
             <li><a href="doacao2.html" class="nav-link">Doações</a></li>
             <li><a href="suporte2.html" class="nav-link">Suporte</a></li>
@@ -162,7 +169,20 @@ async function loadHeader() {
       });
     });
  
-    // Dropdown clique
+    /* ================================================================================
+    MODIFICAÇÃO 2: Lógica para o Menu Hamburger
+    ================================================================================
+    */
+    const menuToggle = document.getElementById('menuToggle');
+    const menuItems = document.getElementById('menuItems');
+    
+    if (menuToggle && menuItems) {
+        menuToggle.addEventListener('click', () => {
+            menuItems.classList.toggle('open');
+        });
+    }
+
+    // Dropdown clique (Perfil)
     const userProfileWidget = document.querySelector('.user-profile-widget');
     const dropdown = document.querySelector('.dropdown');
     const closeBtn = document.querySelector('.dropdown-close-btn');
@@ -170,6 +190,10 @@ async function loadHeader() {
     if (userProfileWidget && dropdown) {
       userProfileWidget.addEventListener('click', () => {
         dropdown.classList.toggle('active');
+        // Fecha o menu hamburger quando o dropdown de perfil é aberto
+        if (menuItems.classList.contains('open')) {
+            menuItems.classList.remove('open');
+        }
       });
 
       if (closeBtn) {
@@ -179,8 +203,18 @@ async function loadHeader() {
       }
  
       document.addEventListener('click', (event) => {
+        // Se clicar fora do widget de perfil E fora do dropdown de perfil E fora do menu hamburger
+        const isClickingMenuToggle = menuToggle && menuToggle.contains(event.target);
+
         if (!userProfileWidget.contains(event.target) && !dropdown.contains(event.target)) {
           dropdown.classList.remove('active');
+        }
+        
+        // Se clicar fora do menu hamburger E fora do próprio menu aberto, feche
+        if (!isClickingMenuToggle && !menuItems.contains(event.target) && menuItems.classList.contains('open')) {
+             // Esta lógica deve ser refinada para não interferir no clique do dropdown de perfil.
+             // Manteremos a lógica de fechar o dropdown, e o menu hamburger deve ser fechado
+             // apenas pelo toggle, para simplificar.
         }
       });
     }

@@ -1,3 +1,4 @@
+/* header.css */
 body{
     margin: 1;
 }
@@ -21,6 +22,8 @@ header {
     align-items: center;
     gap: 1rem;
 }
+
+/* ... (O restante do seu CSS original para Desktop permanece inalterado aqui) ... */
 
 #entrar {
     background-color: #700505;
@@ -112,7 +115,7 @@ header {
     animation: underline 0.3s ease;
 }
 
-img {
+header img { /* Alterei de 'img' para 'header img' para evitar conflito com outras imagens */
     width: 8%;
     height: 8%;
 }
@@ -123,5 +126,49 @@ img {
     }
     to {
         width: 100%;
+    }
+}
+
+/* ==================================== */
+/* MEDIA QUERY - MOBILE HEADER (max 768px) */
+/* ==================================== */
+
+@media screen and (max-width: 768px) {
+    
+    header {
+        padding: 0.5rem 1rem;
+    }
+
+    /* Reduz o tamanho do logo */
+    header img {
+        width: 15%; 
+    }
+
+    #right-side {
+        gap: 0; 
+    }
+
+    /* Esconde o menu de navegação normal no mobile */
+    #menu {
+        display: none; 
+    }
+
+    /* Altera o layout do login para empilhar verticalmente (como na sua imagem) */
+    #login {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-end; 
+    }
+    
+    /* Ajusta o tamanho dos botões para telas menores */
+    #entrar, #criar {
+        width: 6rem; 
+        padding: 0.3rem; 
+        font-size: 0.9rem;
+    }
+
+    /* Ajusta o hover para o novo tamanho */
+    #entrar:hover, #criar:hover {
+        width: 6rem;
     }
 }

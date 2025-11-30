@@ -155,3 +155,25 @@
       box-shadow: none;
       transform: translateY(0);
   }
+  @media (max-width: 480px) {
+    #container {
+        padding: 25px; /* Reduz o padding interno em telas pequenas */
+        gap: 2rem; /* Reduz o espaçamento entre o título e os inputs */
+        width: 80vw; /* Ajusta a largura para telas pequenas */
+    }
+
+    #container h2 {
+        font-size: 1.5rem; /* Reduz o tamanho do título */
+    }
+
+    .input1,
+    .input2,
+    button {
+        font-size: 0.9rem; /* Reduz um pouco o tamanho da fonte dos inputs e do botão */
+    }
+
+    .user-label,
+    .cpf-label {
+        transform: translateY(0.8rem); /* Ajusta a posição do label flutuante */
+    }
+}

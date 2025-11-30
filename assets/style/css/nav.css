@@ -1,18 +1,20 @@
-/* nav.css */
+/* nav.css (Versão Final e Centralizada no Desktop, Fixada no Topo) */
 body {
     margin: 0;
     padding: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-top: 70px;
+    /* Ajusta o padding para que o conteúdo não fique debaixo do header */
+    padding-top: 70px; 
   }
   header {
     position: fixed;
-    top: 15px; 
+    top: 5px; /* ALTERADO: Fixa no topo da tela */
     left: 50%;
     transform: translateX(-50%);
     width: 90vw;
+    height: 3rem;
     z-index: 1000;
     background-color: rgb(128, 1, 1);
     backdrop-filter: blur(5px);
@@ -37,14 +39,19 @@ body {
     gap: 2rem;
     position: relative;
     width: 100%;
-    justify-content: space-between;
+    /* Alinha o menu (centralizado) e o perfil (direita) */
+    justify-content: space-between; 
+    align-items: center; 
   }
+  /* ESTILO PADRÃO (DESKTOP) */
   #menu ul {
     display: flex;
     justify-content: center;
     text-align: center;
     gap: 2rem;
     padding: 0;
+    /* ALTERADO: Centraliza a lista UL horizontalmente */
+    margin: 0 auto; 
   }
   #menu li {
     list-style: none;
@@ -77,6 +84,7 @@ body {
     margin-top: 5px;
     padding: 5px 10px;
     border-radius: 20px;
+    z-index: 10; 
   } 
   .fa-circle-user {
     font-size: 30px;
@@ -98,6 +106,18 @@ body {
     font-weight: bold;
   }
   /* FIM ESTILOS AVATAR NA NAV BAR */
+
+  /* Estilo do Botão Hamburger (Escondido no Desktop) */
+  .menu-toggle {
+    display: none; /* Esconde por padrão no desktop */
+    font-size: 30px;
+    cursor: pointer;
+    color: #fff;
+    padding: 5px;
+    transition: 0.3s;
+    border-radius: 5px;
+    line-height: 1;
+  }
   
   /* Hover links da nav principal */
   #menu a:hover,
@@ -157,7 +177,7 @@ body {
     display: block;
   }
   
-  /* Botão de Fechar (o X no canto superior direito) */
+  /* Botão de Fechar */
   .dropdown-close-btn {
     position: absolute;
     top: 15px;
@@ -177,7 +197,7 @@ body {
   }
   
   /* -------------------- */
-  /* 2.1 Cabeçalho do Dropdown (Foto, Olá, E-mail) */
+  /* 2.1 Cabeçalho do Dropdown */
   /* -------------------- */
   .dropdown-profile-header {
     display: flex;
@@ -188,14 +208,14 @@ body {
     padding-top: 30px; 
   }
   
-  /* Estilo para o e-mail (AGORA ABAIXO DO NOME) */
+  /* Estilo para o e-mail */
   .dropdown-email {
     margin: 5px 0 0 0; 
     font-size: 0.85em;
     color: #5f6368;
   }
   
-  /* Foto de Perfil no Dropdown (Maior) */
+  /* Foto de Perfil no Dropdown */
   .profile-avatar-dropdown {
     width: 70px;
     height: 70px;
@@ -231,7 +251,7 @@ body {
   }
   
   /* -------------------- */
-  /* 2.2 Ações (Configurações e Sair) - AGORA SÃO BOTÕES */
+  /* 2.2 Ações (Botões) */
   /* -------------------- */
   .dropdown-actions-container {
     display: flex;
@@ -258,7 +278,7 @@ body {
       font-size: 14px;
       font-weight: 500;
       color: rgb(236, 236, 236);
-      background-color: #ffffff;
+      background-color: rgba(74, 85, 92, 0.527); 
       padding: 15px 12px;
       transition: background-color 0.1s, box-shadow 0.1s;
       width: 500px; /* Limite de largura para botões lado a lado */
@@ -272,7 +292,6 @@ body {
   /* Estilo específico para Sair da Conta (ajusta o ícone de seta) */
   .signout-button i {
     transform: scaleX(-1);
-    border-bottom-left-radius: 20px;
   }
   .signout-button {
     background-color: rgba(74, 85, 92, 0.527);
@@ -330,3 +349,123 @@ body {
     margin-left: 5px;
   }
   /* FIM DOS ESTILOS EXCLUSIVOS DO DROPDOWN */
+
+/* ==================================== */
+/* MOBILE RESPONSIVENESS (Menu Hamburger) */
+/* ==================================== */
+@media screen and (max-width: 600px) {
+    
+    /* 1. Visibilidade do Toggle e Ocultação da Lista */
+    
+    /* MOSTRA o ícone Hamburger */
+    .menu-toggle {
+        display: block; 
+    }
+
+    /* OCULTA a lista de links principal por padrão no mobile */
+    #menu ul {
+        display: none; 
+        /* Configurações para o estado "aberto" */
+        flex-direction: column;
+        width: 60%;
+        min-height: 10vh;
+        position: absolute;
+        top: 100%; /* Posiciona abaixo da barra principal */
+        right: 180px;
+        background-color: rgb(128, 1, 1); /* Usa a cor de destaque do underline */
+        padding: 10px 0;
+        border-radius: 0 0 5px 5px; /* Arredonda apenas os cantos inferiores */
+        box-shadow: 0 5px 5px rgba(0, 0, 0, 0.1);
+        z-index: 999;
+    }
+    
+    /* Classe para MOSTRAR o menu (deve ser adicionada/removida via JavaScript) */
+    #menu ul.open {
+        display: flex;
+        align-items: center; 
+    }
+
+    /* Oculta o div #entrar/login (se for a opção de "Entrar") */
+    #entrar {
+        display: none;
+    }
+    
+    /* Centraliza os itens do menu vertical */
+    #menu li {
+        text-align: center;
+        padding: 8px 0;
+    }
+
+    /* Ajusta o tamanho da fonte dos links no menu aberto */
+    #menu a {
+        font-size: 18px;
+        opacity: 1; /* Garante que estejam sempre visíveis */
+    }
+    
+    /* 2. Ajustes na Barra Principal (Header) */
+
+    body {
+        padding-top: 55px;
+    }
+
+    header {
+        top: 0px; 
+        width: 100vw; /* ALTERADO: Ocupa toda a largura da tela */
+        left: 0; /* ADICIONADO: Garante que comece na esquerda */
+        transform: none; /* ADICIONADO: Remove a centralização de 50% para mobile */
+        padding: 0.2rem 0.5rem; 
+        border-radius: 0px; /* Borda reta no mobile para ficar 'certinho no topo' */
+    }
+
+    /* Faz a barra de navegação ocupar 100% da largura, e o Menu e Perfil nas pontas */
+    #menu nav {
+        width: 100%; 
+        justify-content: space-between; 
+        gap: 0;
+    }
+
+    /* 3. Ajustes no Dropdown de Perfil (O seu dropdown original) */
+
+    /* Garante que o dropdown do perfil fique por cima ou na frente do menu hamburger */
+    .dropdown {
+        min-width: 90vw; 
+        max-width: 95vw;
+        right: 50%; 
+        transform: translateX(50%);
+        margin-top: 10px; 
+        border-radius: 10px; 
+        z-index: 1001; 
+    }
+    
+    .dropdown-profile-header {
+        padding: 15px 20px 10px 20px; 
+    }
+    
+    .profile-avatar-dropdown {
+        width: 60px;
+        height: 60px;
+        font-size: 2em;
+    }
+
+    .dropdown-actions-container {
+        flex-direction: column; 
+        padding: 10px 10px; 
+        gap: 5px; 
+    }
+
+    .dropdown-button {
+        width: 100%; 
+        padding: 12px; 
+        border-radius: 5px !important; 
+    }
+    
+    .signout-button, #configButton {
+        border-radius: 5px !important; 
+    }
+
+    .dropdown-footer {
+        flex-direction: column; 
+        gap: 2px;
+        padding: 10px 10px;
+    }
+}

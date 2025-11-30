@@ -1,3 +1,4 @@
+/* rodape.css (Versão Final e Responsiva) */
 footer {
     display: flex;
     flex-direction: column;
@@ -6,8 +7,7 @@ footer {
     color: white;
     padding: 2rem 0;
     font-family: "Open Sans", sans-serif;
-    margin-top: auto;
-    /* Esta propriedade é a chave para o footer ficar no final! */
+    margin-top: auto; /* Garante que fique no final da página */
     padding: 0;
     width: 100%;
 }
@@ -20,42 +20,30 @@ footer {
 
 }
 
-.fa {
+.fa, .fa-brands { /* Aplicando estilos gerais para ícones sociais */
     margin-top: 2rem;
     padding: 10px;
     width: 20px;
     text-align: center;
     text-decoration: none;
+    color: white; 
+}
+/* Estilo para ícones com borda (se usar a classe 'fa') */
+.fa {
     border: 1px solid white;
-    /* A linha 'border-color: 3px solid white;' estava errada */
     border-radius: 100%;
 }
 
-.fa:hover {
+.fa:hover, .fa-brands:hover {
     opacity: 0.7;
 }
 
 .fa-facebook {
     color: white;
-    ;
 }
 
 .fa-instagram {
     color: white;
-}
-
-.fa-brands {
-    margin-top: 2rem;
-    padding: 10px;
-    width: 20px;
-    text-align: center;
-    text-decoration: none;
-    color: white;
-    /* Applies white color to all brand icons */
-}
-
-.fa-brands:hover {
-    opacity: 0.7;
 }
 
 hr {
@@ -68,6 +56,8 @@ hr {
     display: flex;
     justify-content: center;
     gap: 1rem;
+    width: 80%; /* Limitando a largura no desktop */
+    max-width: 1200px; 
 }
 
 .footer-section1 {
@@ -75,10 +65,11 @@ hr {
 }
 
 #logo{
-    /* Mude a largura para um valor adequado */
-    width: 200px; 
+    /* Ajustes para a logo ter um tamanho razoável */
+    width: auto; 
+    max-width: 200px; 
     height: 40px;
-    /* Mantenha o margin-top */
+    object-fit: contain;
     margin-top: 3.5rem;
 }
 
@@ -95,7 +86,6 @@ hr {
 .footer-section1 ul li {
     list-style: none;
     margin-bottom: 0.5rem;
-
 }
 
 .footer-section1 ul li:hover {
@@ -124,4 +114,43 @@ hr {
     justify-content: center;
     text-align: center;
     margin-bottom: 2rem;
+}
+
+/* ==================================== */
+/* MEDIA QUERY - MOBILE FOOTER (max 768px) */
+/* ==================================== */
+
+@media screen and (max-width: 768px) {
+    .main {
+        flex-direction: column; /* Empilha as seções verticalmente */
+        align-items: center; 
+        gap: 0;
+        width: 100%;
+    }
+
+    #logo {
+        margin-top: 1rem; 
+        height: 30px;
+    }
+
+    .footer-section1 {
+        margin-left: 0; 
+        width: 90%;
+        text-align: center;
+    }
+
+    .footer-section1 ul {
+        align-items: center;
+        text-align: center; 
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .footer-section1 ul li {
+        margin-bottom: 0.25rem;
+    }
+
+    .fa, .fa-brands {
+        margin-top: 1rem; 
+    }
 }

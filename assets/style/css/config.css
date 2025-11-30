@@ -170,3 +170,48 @@
     background-color: #fff;
     /* Adicione qualquer outro estilo para indicar que é editável */
 }
+@media (max-width: 600px) {
+    /* Ajusta o container principal */
+    .profile-container {
+        padding: 15px;
+        width: 95%; /* Ocupa um pouco mais de espaço em telas pequenas */
+    }
+    
+    /* Ajusta o padding do body */
+    body {
+        padding-top: 80px; /* Aumenta o espaço para o botão Voltar */
+        align-items: flex-start; /* Move o conteúdo para o topo para melhor visualização */
+    }
+
+    /* Reduz o botão "Voltar" */
+    .voltar-menu {
+        top: 10px;
+        left: 10px;
+        padding: 6px 12px;
+        font-size: 0.9em;
+    }
+
+    /* Reduz um pouco o tamanho do texto de boas-vindas */
+    .welcome-text {
+        font-size: 1.1em;
+        margin-bottom: 30px;
+    }
+
+    /* Reduz o padding dos inputs */
+    .input-group input {
+        padding: 12px;
+        font-size: 0.95em;
+    }
+
+    /* Empilhamento de botões em telas muito pequenas */
+    .button-container {
+        flex-direction: column; /* Coloca Salvar e Sair em colunas */
+        gap: 10px;
+    }
+
+    .save-button,
+    .signout-btn {
+        width: 100%; /* Ocupa a largura total quando empilhado */
+        min-width: auto;
+    }
+}

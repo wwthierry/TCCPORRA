@@ -1,3 +1,4 @@
+/* criar.css */
 * {
   box-sizing: border-box;
 }
@@ -36,7 +37,7 @@ html {
   background: #700505;
   color: white;
   text-align: center;
-  width: 30vw;
+  width: 30vw; /* Desktop */
 }
 
 .left-section h2 {
@@ -72,7 +73,7 @@ html {
 .right-section {
   background-color: white;
   color: black;
-  width: 70vw;
+  width: 70vw; /* Desktop */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -88,7 +89,7 @@ html {
 
 /* Form and input styles */
 form {
-  width: 30rem;
+  width: 30rem; /* Desktop */
 }
 
 .input-group {
@@ -100,7 +101,6 @@ input[type="text"],
 input[type="email"],
 input[type="password"] {
   width: 100%;
-  /* Changed to 100% for responsiveness */
   height: 2.7rem;
   padding: 6px 32px 6px 12px;
   font-size: 15px;
@@ -181,26 +181,38 @@ input[type="password"] {
   }
 }
 
+/* ==================================== */
 /* Responsive design for mobile screens */
+/* ==================================== */
 @media (max-width: 768px) {
 
   body,
   html {
     flex-direction: column;
+    min-height: auto;
   }
 
   .container {
     flex-direction: column;
     height: auto;
+    padding-bottom: 40px;
   }
 
+  /* Seções (Ocupam 100% da largura da tela) */
   .left-section,
   .right-section {
     width: 100%;
-    padding: 20px;
+    padding: 40px 20px;
+    height: auto;
   }
 
+  /* Formulário (Limitado para não ficar muito largo) */
   form {
-    max-width: 100%;
+    width: 100%; 
+    max-width: 400px; /* Limite de largura para melhor visualização em mobile/tablet */
+  }
+
+  .right-section {
+      padding-top: 40px; 
   }
 }

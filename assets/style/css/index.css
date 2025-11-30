@@ -1,3 +1,4 @@
+/* index.css */
 html {
      scroll-behavior: smooth;
     }
@@ -6,6 +7,9 @@ body{
     margin: 0;
     overflow-x: hidden;
 }
+
+/* ... Código original de scrollbar e seções principais ... */
+
 ::-webkit-scrollbar {
     width: 6px;
   }
@@ -113,4 +117,88 @@ body{
     margin-bottom: 2em;
     font-family: "Open Sans", sans-serif;
     font-size: 1rem;
+}
+
+
+/* ==================================== */
+/* MEDIA QUERY - MOBILE INDEX (max 768px)     */
+/* ==================================== */
+
+@media screen and (max-width: 768px) {
+    
+    /* Configurações para a Seção Principal */
+    #main-content {
+        flex-direction: column; 
+        height: auto; 
+        padding-top: 2em;
+    }
+
+    #escola {
+        width: 80vw; 
+        float: none;
+        margin: 2em auto; 
+    }
+
+    #text-main, #text-sub {
+        margin-left: 0;
+        text-align: center;
+        padding-left: 1em; 
+        padding-right: 1em;
+    }
+
+    #text-main {
+        font-size: 1.5rem; 
+    }
+
+    #text-sub {
+        font-size: 1.2rem; 
+        margin-top: 0;
+    }
+
+    /* Configurações para a Seção Sobre */
+    #sobre {
+        height: auto; 
+        padding: 2em 0;
+    }
+
+    #title {
+        font-size: 1.5rem;
+    }
+
+    #desc {
+        font-size: 1rem;
+        padding: 0 1em;
+    }
+
+    #icons {
+        margin-top: 1.5em;
+        gap: 1.5em;
+    }
+
+    .icon {
+        width: 8vw; 
+    }
+    
+    #icon1:hover, #icon2:hover, #icon3:hover {
+        width: 8.5vw; 
+    }
+
+    /* Configurações para a Seção de Localização */
+    #loc {
+        flex-direction: column; 
+        height: auto;
+        padding: 2em 0;
+    }
+
+    #map {
+        margin: 2em auto; 
+        width: 85vw; 
+        height: 40vh; 
+    }
+
+    #info {
+        margin-left: 0;
+        text-align: center;
+        padding: 1em 1em 2em;
+    }
 }

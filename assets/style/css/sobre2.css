@@ -131,5 +131,80 @@ h2{
     background: none;
 }
 
+@media (max-width: 768px) {
+    img{
+        width: 300px;
+    }
+    
+    /* Reduz o tamanho do título principal */
+    h2{
+        font-size: 36px;
+        text-align: center;
+    }
+    
+    /* Ajusta o texto da seção */
+    #text{
+        font-size: 20px;
+        margin-top: 20px;
+    }
+    
+    /* Ajusta o container principal para empilhar os cards verticalmente */
+    #suporte {
+        flex-direction: column; /* Força o empilhamento vertical */
+        align-items: center;
+        gap: 20px; /* Adiciona espaço entre os cards empilhados */
+    }
+    
+    /* Ajusta os cards para ocuparem a largura total */
+    .como {
+        width: 90%; 
+        max-width: 400px; /* Limite de largura para não ficarem muito grandes em tablets */
+        height: auto; /* Altura automática para se adaptar ao conteúdo */
+        margin: 10px 0; /* Ajusta margem para espaçamento vertical */
+        min-width: auto;
+    }
+    
+    /* Reduz o tamanho da fonte dentro dos cards */
+    .como h3 {
+        font-size: 1.2rem;
+    }
 
+    /* Reduz o tamanho do ícone */
+    .fa-solid{
+        font-size: 40px;
+        margin: 15px;
+    }
+}
+
+/* Mobile Pequeno (Telas até 480px de largura) */
+@media (max-width: 480px) {
+    
+    /* Reduz o tamanho do título */
+    h2{
+        font-size: 30px;
+    }
+
+    /* Reduz o tamanho do texto */
+    #text{
+        font-size: 18px;
+        margin: 10px;
+    }
+    
+    /* Ajustes finais no card */
+    .como {
+        width: 100%; /* Ocupa a largura total (menos a margem/padding do pai) */
+        margin: 10px 0;
+    }
+    
+    /* Reduz o padding e o tamanho da fonte do modal */
+    .modal-content {
+        padding: 20px; 
+    }
+    .modal-content h3 {
+        font-size: 1.3em;
+    }
+    .modal-content p {
+        font-size: 1em;
+    }
+}
 

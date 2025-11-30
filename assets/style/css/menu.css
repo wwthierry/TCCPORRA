@@ -188,3 +188,63 @@ main {
 .help-button:hover {
     background-color: #700505;
 }
+
+
+/* ==================================== */
+/* MOBILE RESPONSIVENESS       */
+/* ==================================== */
+@media screen and (max-width: 600px) {
+    /* Garante que o main use toda a largura disponível no mobile */
+    main {
+        padding: 10px;
+        margin: 10px auto;
+    }
+
+    /* O post-grid continuará centralizando, mas agora o item ocupará 100% */
+    .post-grid {
+        gap: 15px; /* Reduz o espaçamento vertical entre os posts */
+    }
+    
+    /* Faz o card ocupar 100% da largura da tela/container no mobile */
+    .post-item {
+        width: 100%; 
+        max-width: 100%; /* Garante que não ultrapasse a largura do main */
+        border-radius: 0; /* Opcional: remover o border-radius para ocupar a tela inteira */
+    }
+
+    /* Ajusta a altura da imagem para não ser excessivamente grande em telas menores */
+    .post-item img {
+        height: 30vh; /* Reduz a altura da imagem para ocupar menos espaço vertical */
+    }
+    
+    /* Reduz o padding do corpo do post */
+    .post-body {
+        padding: 10px;
+    }
+
+    /* Reduz o tamanho do texto da legenda */
+    .post-caption {
+        font-size: 1em;
+    }
+    
+    /* Reduz o tamanho da fonte do botão "Ajudar" */
+    .help-button {
+        padding: 4px 10px;
+        font-size: 0.8em;
+    }
+
+    /* Reduz o tamanho do botão "Excluir" */
+    .delete-button {
+        padding: 2px 6px;
+        font-size: 0.7em;
+    }
+    
+    /* Ajusta a área de curtida */
+    .like-button {
+        font-size: 1.1em; /* Leve redução no tamanho do ícone */
+    }
+    
+    .like-count {
+        padding-right: 10px;
+    }
+}

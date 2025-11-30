@@ -1,10 +1,13 @@
+/* footer.css (Código Completo e Responsivo) */
+
+/* ESTILOS PADRÃO (DESKTOP) */
 footer {
     display: flex;
     flex-direction: column;
     justify-content: center;
     background-color: #700505;
     color: white;
-    padding: 2rem 0;
+    padding: 2rem 0; /* Ajustado para espaçamento vertical */
     font-family: "Open Sans", sans-serif;
     margin-top: 2rem;
     padding: 0;
@@ -15,54 +18,54 @@ footer {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
 }
 
-.fa {
+.fa { /* Estilo para ícones de redes sociais com borda (Facebook, Instagram, etc. - se estiver usando a classe 'fa') */
     margin-top:2rem;
     padding: 10px;
     width: 20px;
     text-align: center;
     text-decoration: none;
-    border: 1px solid white; /* A linha 'border-color: 3px solid white;' estava errada */
+    border: 1px solid white; 
     border-radius: 100%;
 }
   
-  .fa:hover {
-      opacity: 0.7;
-  }
-  
-  .fa-facebook {
-    color: white;
-;
-  }
-  .fa-instagram {
-    color: white;
-  }
+.fa:hover {
+    opacity: 0.7;
+}
 
-  .fa-brands {
+.fa-facebook {
+    color: white;
+}
+.fa-instagram {
+    color: white;
+}
+
+.fa-brands { /* Estilo para ícones de redes sociais sem borda (se estiver usando a classe 'fa-brands') */
     margin-top: 2rem;
     padding: 10px;
     width: 20px;
     text-align: center;
     text-decoration: none;
-    color: white; /* Applies white color to all brand icons */
+    color: white; 
 }
  
 .fa-brands:hover {
     opacity: 0.7;
 }
 
-  hr{
+hr{
     width: 95%;
     border: 0.2px solid #ffffff3f;
     margin: 1rem 0;
-  }
+}
 
 .main{
-    display: flex;
+    display: flex; /* Define o layout principal do footer como horizontal */
     justify-content: center;
     gap: 1rem;
+    width: 90%; /* Adicionado: Garante que o conteúdo tenha um limite de largura */
+    margin: 0 auto;
 }
 
 .footer-section1{
@@ -111,4 +114,65 @@ footer {
     justify-content: center;
     text-align: center;
     margin-bottom: 2rem;
+}
+
+/* ==================================== */
+/* MEDIA QUERY - MOBILE FOOTER (max 768px) */
+/* ==================================== */
+
+@media screen and (max-width: 768px) {
+    /* Ajustes Gerais para Telas Menores */
+    footer {
+        padding: 1rem 0; /* Reduz o padding no mobile */
+        margin-top: 1rem;
+    }
+    
+    .main {
+        flex-direction: column; /* ALTERADO: Empilha as seções verticalmente */
+        align-items: center; 
+        gap: 0;
+        width: 100%; /* Ocupa toda a largura disponível */
+    }
+
+    #logo {
+        margin-top: 1rem; 
+    }
+
+    .footer-section1 {
+        margin-left: 0; 
+        width: 90%; /* Limita a largura para melhor leitura */
+        text-align: center;
+    }
+
+    .footer-section1 h3 {
+        text-align: center;
+    }
+
+    .footer-section1 ul {
+        align-items: center;
+        text-align: center; 
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+        /* Adicionado para que a lista de links não fique em uma coluna estreita */
+        justify-content: center; 
+    }
+
+    .footer-section1 ul li {
+        margin-bottom: 0.25rem;
+    }
+
+    .fa, .fa-brands {
+        margin-top: 1rem; 
+        margin-bottom: 0;
+    }
+
+    .footer-section {
+        /* Garante que a seção de ícones sociais fique centralizada */
+        width: 100%;
+        justify-content: center;
+    }
+
+    hr {
+        width: 90%;
+    }
 }
