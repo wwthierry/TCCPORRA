@@ -7,10 +7,9 @@ footer {
     justify-content: center;
     background-color: #700505;
     color: white;
-    padding: 2rem 0; /* Ajustado para espaçamento vertical */
     font-family: "Open Sans", sans-serif;
     margin-top: 2rem;
-    padding: 0;
+    padding: 2rem 0; /* Aplicando padding vertical apenas aqui */
 }
 
 .footer-contain{
@@ -20,7 +19,7 @@ footer {
     align-items: center;
 }
 
-.fa { /* Estilo para ícones de redes sociais com borda (Facebook, Instagram, etc. - se estiver usando a classe 'fa') */
+.fa { /* Estilo para ícones de redes sociais com borda */
     margin-top:2rem;
     padding: 10px;
     width: 20px;
@@ -28,6 +27,7 @@ footer {
     text-decoration: none;
     border: 1px solid white; 
     border-radius: 100%;
+    box-sizing: content-box; /* Garante que o padding não afete a largura total */
 }
   
 .fa:hover {
@@ -41,7 +41,7 @@ footer {
     color: white;
 }
 
-.fa-brands { /* Estilo para ícones de redes sociais sem borda (se estiver usando a classe 'fa-brands') */
+.fa-brands { /* Estilo para ícones de redes sociais sem borda */
     margin-top: 2rem;
     padding: 10px;
     width: 20px;
@@ -56,24 +56,32 @@ footer {
 
 hr{
     width: 95%;
+    max-width: 1200px; /* Limita o tamanho em telas muito largas */
     border: 0.2px solid #ffffff3f;
     margin: 1rem 0;
 }
 
 .main{
-    display: flex; /* Define o layout principal do footer como horizontal */
+    display: flex; /* Define o layout principal do footer como horizontal no desktop */
     justify-content: center;
     gap: 1rem;
-    width: 90%; /* Adicionado: Garante que o conteúdo tenha um limite de largura */
+    width: 90%; 
+    max-width: 1200px; /* Garante que o conteúdo não se estique demais */
     margin: 0 auto;
+    flex-wrap: wrap; /* Adicionado: permite que as seções quebrem a linha se necessário, embora o media query vá empilhá-las */
 }
 
 .footer-section1{
     margin-left: 5rem;
+    /* Adicionado para flexibilidade */
+    flex-grow: 1;
+    min-width: 200px; 
 }
 
 #logo{
     margin-top: 3.5rem;
+    max-width: 30%; /* Garante que o logo não ultrapasse o container */
+    height: auto;
 }
 
 
@@ -117,13 +125,13 @@ hr{
 }
 
 /* ==================================== */
-/* MEDIA QUERY - MOBILE FOOTER (max 768px) */
+/* MEDIA QUERY - TABLET E MOBILE (max 768px) */
 /* ==================================== */
 
 @media screen and (max-width: 768px) {
     /* Ajustes Gerais para Telas Menores */
     footer {
-        padding: 1rem 0; /* Reduz o padding no mobile */
+        padding: 1rem 0; 
         margin-top: 1rem;
     }
     
@@ -131,7 +139,8 @@ hr{
         flex-direction: column; /* ALTERADO: Empilha as seções verticalmente */
         align-items: center; 
         gap: 0;
-        width: 100%; /* Ocupa toda a largura disponível */
+        width: 100%; 
+        max-width: none;
     }
 
     #logo {
@@ -142,6 +151,7 @@ hr{
         margin-left: 0; 
         width: 90%; /* Limita a largura para melhor leitura */
         text-align: center;
+        flex-grow: 0; /* Não precisa crescer ao empilhar */
     }
 
     .footer-section1 h3 {
@@ -153,12 +163,13 @@ hr{
         text-align: center; 
         margin-top: 1rem;
         margin-bottom: 1rem;
-        /* Adicionado para que a lista de links não fique em uma coluna estreita */
+        /* Garante que a lista de links fique centralizada */
         justify-content: center; 
     }
 
     .footer-section1 ul li {
         margin-bottom: 0.25rem;
+        font-size: 1rem; /* Ajusta o tamanho da fonte */
     }
 
     .fa, .fa-brands {
@@ -174,5 +185,14 @@ hr{
 
     hr {
         width: 90%;
+    }
+}
+
+/* ==================================== */
+/* MEDIA QUERY - MOBILE PEQUENO (max 480px) */
+/* ==================================== */
+@media screen and (max-width: 480px) {
+    .footer-bottom p {
+        font-size: 0.8rem; /* Reduz o copyright para economizar espaço */
     }
 }
