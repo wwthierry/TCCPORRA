@@ -1,179 +1,127 @@
-/* Paleta de Cores */
-:root {
-    --primary-color: #550000; /* Vermelho escuro para destaque */
-    --secondary-color: #000000; /* Preto para texto */
-    --background-color: #ffffff; /* Branco para o fundo */
-    --border-color: transparent; /* Cinza claro para bordas */
-  }
- 
-  /* Importação da fonte Poppins */
-  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
- 
-  body {
-      background-color: var(--background-color);
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      color: var(--secondary-color);
-  }
- 
-  main {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      padding: 20px;
-      box-sizing: border-box;
-      width: 100%;
-  }
- 
-  #container {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background-color: var(--primary-color); /* Fundo da div principal agora é vermelho */
-      border-radius: 20px;
-      padding: 40px;
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-      width: 30vw;
-      gap: 2.5rem;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
- 
-  #container:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-  }
- 
-  #container h2 {
-      margin: 0 0 1rem 0;
-      text-align: center;
-      font-weight: 700;
-      color: var(--background-color); /* Cor do título agora é branca */
-  }
- 
-  .input-group {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-  }
- 
-  .input-container {
-      position: relative;
-  }
- 
-  .input1,
-  .input2 {
-      border: 1.5px solid var(--background-color); /* Borda dos inputs agora é branca */
-      border-radius: 8px;
-      background: transparent;
-      padding: 1rem 1rem;
-      font-size: 1rem;
-      width: 100%;
-      color: var(--background-color); /* Texto dos inputs agora é branco */
-      transition: border-color 0.3s ease-in-out;
-      box-sizing: border-box;
-  }
- 
-  .input2::-webkit-outer-spin-button,
-  .input2::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-  }
- 
-  .input2[type=number] {
-      -moz-appearance: textfield;
-  }
- 
-  .user-label,
-  .cpf-label {
-      position: absolute;
-      left: 15px;
-      color: var(--background-color); /* Rótulos agora são brancos */
-      pointer-events: none;
-      transform: translateY(1rem);
-      transition: 0.3s ease-in-out;
-  }
- 
-  .input1:focus,
-  .input1:valid,
-  .input2:focus,
-  .input2:valid {
-      outline: none;
-      border-color: var(--background-color); /* Borda em foco também é branca */
-  }
- 
-  .input1:focus ~ .user-label,
-  .input1:valid ~ .user-label,
-  .input2:focus ~ .cpf-label,
-  .input2:valid ~ .cpf-label {
-      transform: translateY(-1.25rem) scale(0.9);
-      background-color: var(--primary-color); /* Fundo do rótulo quando em foco é vermelho */
-      padding: 0 0.4em;
-      color: var(--background-color); /* Rótulo em foco é branco */
-  }
- 
-  button {
-      appearance: none;
-      background-color: var(--background-color); /* Fundo do botão agora é branco */
-      border: 2px solid var(--background-color); /* Borda do botão agora é branca */
-      border-radius: 10px;
-      box-sizing: border-box;
-      color: var(--primary-color); /* Cor do texto do botão agora é vermelha */
-      cursor: pointer;
-      font-family: 'Poppins', sans-serif;
-      font-size: 16px;
-      font-weight: 600;
-      line-height: normal;
-      margin-top: 1rem;
-      min-height: 3.5em;
-      padding: 1em 2.3em;
-      text-align: center;
-      text-decoration: none;
-      transition: all 0.3s cubic-bezier(.23, 1, 0.32, 1);
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
-      will-change: transform;
-      width: 100%;
-  }
-     
-  button:disabled {
-      pointer-events: none;
-      opacity: 0.6;
-  }
-     
-  button:hover {
-      color: var(--primary-color); /* Cor do texto do botão em hover é vermelha */
-      background-color: var(--background-color); /* Fundo do botão em hover é branco */
-      box-shadow: rgba(0, 0, 0, 0.15) 0 8px 15px;
-      transform: translateY(-2px);
-  }
-     
-  button:active {
-      box-shadow: none;
-      transform: translateY(0);
-  }
-  @media (max-width: 480px) {
-    #container {
-        padding: 25px; /* Reduz o padding interno em telas pequenas */
-        gap: 2rem; /* Reduz o espaçamento entre o título e os inputs */
-        width: 80vw; /* Ajusta a largura para telas pequenas */
+/* Estilos básicos - Mantidos da sua versão original */
+
+main{
+    margin-top: 10rem;
+    margin-bottom: 10rem;
+}
+
+.pix-payment-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: 0 auto; /* Centraliza o container na página */
+    box-sizing: border-box; /* Garante que padding e border sejam incluídos no width/height */
+}
+
+/* --- QR CODE BOX --- */
+
+.qr-code-box {
+    width: 200px; 
+    height: 200px; 
+    background-color: #bbbbbb; 
+    padding: 15px; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    /* Adicionado para garantir que o QR Code placeholder não seja esticado */
+    flex-shrink: 0; 
+}
+
+.qr-code-placeholder {
+    width: 100%;
+    height: 100%;
+    background-image: url("https://upload.wikimedia.org/wikipedia/commons/f/fa/Link_pra_pagina_principal_da_Wikipedia-PT_em_codigo_QR_b.svg");
+    background-position: center;
+    background-size: contain; /* Garante que a imagem do QR Code caiba dentro do placeholder */
+    background-repeat: no-repeat;
+}
+
+/* --- INSTRUÇÕES E BOTÃO --- */
+
+.payment-instructions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+    font-size: 15px;
+    color: #333;
+    max-width: 450px;
+    width: 100%; /* Permite que o bloco de instruções ocupe toda a largura disponível */
+}
+
+.copy-pix-button {
+    background-color: #8B0000;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 250px; 
+    text-transform: uppercase;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s;
+}
+
+.copy-pix-button:hover {
+    background-color: #A52A2A; 
+}
+
+.copy-pix-button .icon {
+    font-size: 16px;
+}
+
+.payment-instructions p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.payment-instructions a {
+    color: inherit; 
+    font-weight: bold;
+    text-decoration: underline; 
+}
+
+
+/* #################################################################### */
+/* 📱 MEDIA QUERY PARA RESPONSIVIDADE (Telas menores que 600px) */
+/* #################################################################### */
+
+@media (max-width: 600px) {
+    
+    .pix-payment-container {
+        /* Altera o layout de horizontal para vertical */
+        flex-direction: column; 
+        align-items: center; /* Centraliza os itens (QR Code e instruções) */
+        padding: 15px;
+        gap: 30px; /* Aumenta um pouco o espaçamento vertical */
     }
 
-    #container h2 {
-        font-size: 1.5rem; /* Reduz o tamanho do título */
+    .qr-code-box {
+        /* Mantém o QR Code centralizado e com um bom tamanho, mas pode ser menor se necessário */
+        width: 180px; 
+        height: 180px;
+        padding: 10px;
+    }
+    
+    .payment-instructions {
+        /* Remove a largura máxima para que o texto ocupe a largura total do container pai */
+        max-width: 100%;
+        text-align: center; /* Centraliza o texto para melhor leitura em mobile */
+        gap: 10px; /* Diminui o espaçamento vertical entre os parágrafos */
     }
 
-    .input1,
-    .input2,
-    button {
-        font-size: 0.9rem; /* Reduz um pouco o tamanho da fonte dos inputs e do botão */
-    }
-
-    .user-label,
-    .cpf-label {
-        transform: translateY(0.8rem); /* Ajusta a posição do label flutuante */
+    .copy-pix-button {
+        /* Centraliza o botão e permite que ele se adapte melhor */
+        width: 90%; /* Ocupa 90% da largura do bloco de instruções */
+        max-width: 300px; /* Limita a largura máxima do botão */
+        margin: 0 auto; /* Centraliza o botão dentro do bloco de instruções */
+        font-size: 16px; /* Aumenta a fonte do botão para melhor toque */
     }
 }

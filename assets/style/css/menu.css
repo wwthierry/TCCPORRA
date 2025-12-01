@@ -1,76 +1,78 @@
-/* assets/style/css/menu.css (Estilo Completo e Ajustado) */
+/* assets/style/css/menu.css (Estilo Completo, Ajustado e Responsivo) */
 
 body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 0;
-  background-color: #e0e0e0;
-  color: #333;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #e0e0e0;
+    color: #333;
 }
 
 
 /* --- MAIN / GALERIA --- */
 
 main {
-  padding: 20px;
-  max-width: 100%; /* Permite que o conteúdo ocupe toda a largura */
-  margin: 20px auto;
+    padding: 20px;
+    max-width: 100%;
+    margin: 20px auto;
 }
 
 #publis h2 {
-  text-align: center;
-  color: #700505;
-  margin-bottom: 25px;
+    text-align: center;
+    color: #700505;
+    margin-bottom: 25px;
 }
 
 .post-grid {
-    /* Layout Horizontal e Centralização */
     display: flex;
-    flex-wrap: wrap; /* Permite que os posts quebrem para a linha de baixo */
+    flex-wrap: wrap;
     gap: 25px;
-    justify-content: center; /* Centraliza a linha horizontal dos posts na tela */
-    min-width: 100%; 
+    justify-content: center;
+    min-width: 100%;
 }
 
 /* ESTILO DO CARD (POST-ITEM) */
 .post-item {
-  background-color: rgb(243, 243, 243); 
-  border-radius: 8px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
-  overflow: hidden;
-  /* LARGURA AJUSTADA PARA 550PX */
-  width: 550px; 
-  height: auto; 
+    background-color: rgb(243, 243, 243);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    width: 550px;
+    height: auto;
+    /* ADICIONADO: Borda, sombra e espaçamento inferior para base do destaque ADM */
+    margin-bottom: 30px;
+    border: 1px solid #e0e0e0;
+    transition: all 0.3s ease;
 }
 
 /* Cabeçalho do Post (Avatar e Nome) */
 .post-header {
-  display: flex;
-  align-items: center;
-  padding: 15px; 
-  gap: 10px;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    gap: 10px;
 }
 
 .post-header p {
-    margin: 0; 
+    margin: 0;
     font-weight: 600;
     color: #333;
 }
 
 /* Avatar de Perfil no Post */
 .profile-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 1.2em;
-  font-weight: bold;
-  color: white;
-  background-color: #e91e63;
-  overflow: hidden;
-  flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: white;
+    background-color: #500404;
+    overflow: hidden;
+    flex-shrink: 0;
 }
 
 .profile-avatar img {
@@ -81,10 +83,10 @@ main {
 
 /* Imagem do Post */
 .post-item img {
-  width: 100%; 
-  height: 45vh;  
-  object-fit: cover; 
-  display: block;
+    width: 100%;
+    height: 45vh;
+    object-fit: cover;
+    display: block;
 }
 
 /* Corpo do Post (Título e Legenda) */
@@ -97,10 +99,10 @@ main {
 
 /* Estilo para a Estrela/Curtida */
 .like-area {
-    margin-top: 5px; 
-    margin-bottom: 5px; 
-    display: flex; 
-    justify-content: space-between; 
+    margin-top: 5px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
 }
 
@@ -113,7 +115,7 @@ main {
 
 .like-button {
     font-size: 1.2em;
-    color: #999; 
+    color: #999;
     padding-right: 5px;
     cursor: pointer;
     transition: color 0.2s ease;
@@ -121,27 +123,30 @@ main {
 
 /* Estilo para quando o post está curtido */
 .like-button.liked {
-    color: #ffc107; /* Estrela dourada/amarela */
+    color: #ffc107;
+    /* Estrela dourada/amarela */
 }
 
 .like-count {
     font-weight: bold;
     color: #333;
-    padding-right: 15px; 
+    padding-right: 15px;
 }
 
 /* --- Estilo do Botão Excluir (Para ADM) --- */
 .delete-button {
-    background-color: #dc3545; /* Vermelho */
+    background-color: #dc3545;
+    /* Vermelho */
     color: white;
     border: none;
     padding: 3px 8px;
-    margin-left: 10px; /* Espaçamento do contador */
+    margin-left: 10px;
+    /* Espaçamento do contador */
     border-radius: 4px;
     font-size: 0.8em;
     cursor: pointer;
     transition: background-color 0.2s;
-    white-space: nowrap; 
+    white-space: nowrap;
 }
 
 .delete-button:hover {
@@ -151,24 +156,25 @@ main {
 .delete-button i {
     margin-right: 5px;
 }
+
 /* --- Fim Estilo do Botão Excluir --- */
 
 
 /* Legenda/Descrição */
 .post-caption {
     font-size: 1.1em;
-    color: #333; 
+    color: #333;
     margin: 0;
     line-height: 1.4;
     font-weight: 500;
 }
 
 /* Container para a legenda e o botão "Ajudar" */
-.new-caption-container { 
+.new-caption-container {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-end; 
-    margin-top: 10px; 
+    flex-direction: column;
+    /* Deixa a legenda/status em cima e o botão Ajudar embaixo (separado) */
+    margin-top: 10px;
 }
 
 /* Estilo para o Botão Ajudar */
@@ -183,17 +189,132 @@ main {
     font-weight: bold;
     font-size: 0.9em;
     transition: background-color 0.2s;
+    text-align: center;
+    /* Centraliza o texto no botão */
+    margin-top: 10px;
+    /* Separa o botão da legenda/status */
 }
 
 .help-button:hover {
     background-color: #700505;
 }
 
+/* --- CSS PARA A ÁREA DE APROVAÇÃO (Botões do ADM) --- */
+
+.approval-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-weight: bold;
+    /* Adiciona um gap para garantir que não haja colisão entre o status e os botões */
+    gap: 15px;
+}
+
+/* Estilo para o contêiner dos botões (dentro do .approval-controls) */
+.approval-controls>div {
+    display: flex;
+    gap: 5px;
+    /* Espaço entre Aprovar e Rejeitar */
+}
+
+/* Cor de fundo para postagem Pendente */
+.pending-bg {
+    background-color: #fff3cd;
+    border: 1px solid #ffeeba;
+    color: #856404;
+}
+
+/* Cor de fundo para postagem Rejeitada */
+.rejected-bg {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 3px;
+    background-color: #e0a800;
+    color: white;
+}
+
+.status-message {
+    font-style: italic;
+    font-weight: normal;
+}
+
+/* Estilização dos botões de ação */
+.approve-button,
+.reject-button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+    /* Garante que os botões não quebrem em telas pequenas */
+    white-space: nowrap;
+}
+
+.approve-button {
+    background-color: #28a745;
+    color: white;
+}
+
+.approve-button:hover {
+    background-color: #1e7e34;
+}
+
+.reject-button {
+    background-color: #dc3545;
+    color: white;
+    margin-left: 5px;
+}
+
+.reject-button:hover {
+    background-color: #c82333;
+}
+
+.small-btn {
+    font-size: 0.8em;
+    padding: 3px 6px;
+    margin-left: 5px;
+}
+
+.disabled-star {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.liked {
+    color: gold;
+}
+
+/* --- DESTAQUE ADM NO CARD INTEIRO --- */
+
+/* DESTAQUE PARA POSTS PENDENTES (VISTO APENAS PELO ADM) */
+.admin-pending-highlight {
+    background-color: #fffde7 !important;
+    border: 2px solid #ffcc00;
+    box-shadow: 0 4px 8px rgba(255, 204, 0, 0.2);
+}
+
+/* DESTAQUE PARA POSTS REJEITADOS (VISTO APENAS PELO ADM) */
+.admin-rejected-highlight {
+    background-color: #fcecec !important;
+    border: 2px solid #dc3545;
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.2);
+}
 
 /* ==================================== */
-/* MOBILE RESPONSIVENESS       */
+/* MOBILE RESPONSIVENESS (RESPONSIVIDADE)*/
 /* ==================================== */
 @media screen and (max-width: 600px) {
+
     /* Garante que o main use toda a largura disponível no mobile */
     main {
         padding: 10px;
@@ -202,21 +323,22 @@ main {
 
     /* O post-grid continuará centralizando, mas agora o item ocupará 100% */
     .post-grid {
-        gap: 15px; /* Reduz o espaçamento vertical entre os posts */
+        gap: 15px;
     }
-    
+
     /* Faz o card ocupar 100% da largura da tela/container no mobile */
     .post-item {
-        width: 100%; 
-        max-width: 100%; /* Garante que não ultrapasse a largura do main */
-        border-radius: 0; /* Opcional: remover o border-radius para ocupar a tela inteira */
+        width: 100%;
+        max-width: 100%;
+        border-radius: 0;
+        margin-bottom: 15px;
     }
 
     /* Ajusta a altura da imagem para não ser excessivamente grande em telas menores */
     .post-item img {
-        height: 30vh; /* Reduz a altura da imagem para ocupar menos espaço vertical */
+        height: 35vh;
     }
-    
+
     /* Reduz o padding do corpo do post */
     .post-body {
         padding: 10px;
@@ -226,24 +348,55 @@ main {
     .post-caption {
         font-size: 1em;
     }
-    
+
+    /* MELHORIA NA RESPONSIVIDADE DOS BOTÕES DE APROVAÇÃO (ADM) */
+    .approval-controls {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 8px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .approval-controls>div {
+        margin-top: 8px;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .approve-button,
+    .reject-button {
+        flex-grow: 1;
+        text-align: center;
+        padding: 8px 6px;
+    }
+
+    .reject-button {
+        margin-left: 5px;
+    }
+
+    /* FIM DAS MELHORIAS DE APROVAÇÃO */
+
     /* Reduz o tamanho da fonte do botão "Ajudar" */
     .help-button {
-        padding: 4px 10px;
-        font-size: 0.8em;
+        padding: 8px 10px;
+        font-size: 0.9em;
+        width: 100%;
+        box-sizing: border-box;
     }
 
     /* Reduz o tamanho do botão "Excluir" */
     .delete-button {
-        padding: 2px 6px;
-        font-size: 0.7em;
+        padding: 4px 8px;
+        font-size: 0.8em;
     }
-    
+
     /* Ajusta a área de curtida */
     .like-button {
-        font-size: 1.1em; /* Leve redução no tamanho do ícone */
+        font-size: 1.2em;
     }
-    
+
     .like-count {
         padding-right: 10px;
     }

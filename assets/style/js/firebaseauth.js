@@ -17,15 +17,16 @@ getFirestore,
 setDoc, 
 doc, 
 getDoc, 
-updateDoc, // Importado para conta.js (atualizar foto/nome)
+updateDoc,
 collection, 
 addDoc,
 serverTimestamp,
 query, 
 orderBy, 
 onSnapshot,
-arrayUnion, // Futuras funcionalidades (ex: likes)
-arrayRemove, // Futuras funcionalidades (ex: likes)
+where, // 🎯 CRUCIAL: Importação do 'where'
+arrayUnion, 
+arrayRemove, 
 deleteDoc
 } from "https://www.gstatic.com/firebasejs/10.11.1/firebase-firestore.js";
 
@@ -153,7 +154,7 @@ console.log("Error getting document:", error);
 });
 
 
-// EXPORTAÇÕES COMPLETAS
+// EXPORTAÇÕES COMPLETAS (Incluindo 'where')
 export { 
 auth, 
 db, 
@@ -161,7 +162,8 @@ collection,
 addDoc, 
 serverTimestamp, 
 query, 
-orderBy, 
+orderBy,
+where, // 🎯 NOVO: Exportado para uso em publish.js
 onSnapshot,
 doc, 
 getDoc, 

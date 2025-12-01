@@ -46,12 +46,13 @@ body {
   /* ESTILO PADRÃO (DESKTOP) */
   #menu ul {
     display: flex;
-    justify-content: center;
+    /* ALTERADO: Alinha os itens da UL à esquerda */
+    justify-content: flex-start;
     text-align: center;
     gap: 2rem;
     padding: 0;
-    /* ALTERADO: Centraliza a lista UL horizontalmente */
-    margin: 0 auto; 
+    /* ALTERADO: Remove a centralização automática */
+    margin: 0; 
   }
   #menu li {
     list-style: none;
